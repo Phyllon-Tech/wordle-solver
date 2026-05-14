@@ -1,0 +1,354 @@
+/* ===  Red Light Reflect Top Border  === */
+
+.glow-border {
+  position: relative;
+  border-radius: 0px;
+  overflow: visible;
+}
+
+.glow-border::before,
+.glow-border::after {
+  opacity: 0;
+}
+
+body.is-load .glow-border::before,
+body.is-load .glow-border::after {
+  animation: glowReveal var(--frame-surface-fade-duration) ease var(--frame-trace-reveal-delay) forwards;
+}
+
+body.has-loaded .glow-border::before,
+body.has-loaded .glow-border::after {
+  opacity: 1;
+}
+
+@keyframes glowReveal {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 15%;
+  width: 80%;
+  height: 10px;
+
+  background: radial-gradient(
+    ellipse at 75% top,
+    rgba(255, 0, 0, 0.22),
+    transparent 70%
+  );
+
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.glow-border::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 84%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 60, 60, 0.12) 30%,
+    rgba(255, 255, 255, 0.95) 72%,
+    rgba(255, 70, 70, 0.28) 85%,
+    transparent 100%
+  );
+
+  pointer-events: none;
+}
+
+
+
+/* ===  Phyllon floating triangle particles  === */
+
+.particle-field {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  will-change: transform;
+  animation: particle-motion 22s linear infinite;
+  pointer-events: none;
+}
+
+.particle svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--red);
+}
+
+@keyframes particle-motion {
+  0% {
+    transform: translate3d(0, 0, 0) rotate3d(1, 1, 1, 0deg);
+    opacity: 0;
+  }
+  12.5% {
+    transform: translate3d(20px, -40px, 0) rotate3d(1, 1, 1, 45deg);
+    opacity: 0.5;
+  }
+  25% {
+    transform: translate3d(40px, -80px, 0) rotate3d(1, 1, 1, 90deg);
+    opacity: 0;
+  }
+  37.5% {
+    transform: translate3d(30px, -120px, 0) rotate3d(1, 1, 1, 135deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(-60px, -160px, 0) rotate3d(1, 1, 1, 180deg);
+    opacity: 0;
+  }
+  62.5% {
+    transform: translate3d(-30px, -120px, 0) rotate3d(1, 1, 1, 225deg);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translate3d(30px, -100px, 0) rotate3d(1, 1, 1, 270deg);
+    opacity: 0;
+  }
+  87.5% {
+    transform: translate3d(15px, -50px, 0) rotate3d(1, 1, 1, 315deg);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate3d(1, 1, 1, 360deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .desktop-only {
+    display: none;
+  }
+}
+
+
+
+
+/* ===  Page-Entry Frame-Trace  === */
+
+:root {
+  --frame-trace-duration: 1.2s;
+  --frame-trace-reveal-delay: 0.8s;
+  --frame-surface-fade-duration: 0.5s;
+}
+
+.select-frame-trace {
+  display: inline-flex;
+}
+
+.tile-trace {
+  display: inline-flex;
+}
+
+.frame-trace {
+  display: inline-block;
+  position: relative;
+}
+
+.controls {
+  position: relative;
+}
+
+/* Hosts stay paintable so pseudo-elements can render */
+body:not(.has-loaded) .frame-trace,
+body:not(.has-loaded) .controls {
+  pointer-events: none;
+}
+
+/* Keep trace lines visible even while host styles are transparent */
+.frame-trace::before,
+.frame-trace::after,
+.frame-corner--tl,
+.frame-corner--br {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0);
+  visibility: visible;
+  filter: drop-shadow(0 0 0.25rem var(--frame-glow, var(--blue)));
+}
+
+.frame-trace::before,
+.frame-trace::after {
+  content: "";
+}
+
+.frame-trace::before,
+.frame-corner--tl {
+  border-top: 1px solid var(--frame-border, var(--white));
+  border-left: 1px solid var(--frame-border, var(--white));
+  transform-origin: left top;
+}
+
+.frame-trace::after,
+.frame-corner--br {
+  border-right: 1px solid var(--frame-border, var(--white));
+  border-bottom: 1px solid var(--frame-border, var(--white));
+  transform-origin: right bottom;
+}
+
+/* All trace animations start together */
+body.is-load .frame-trace::before,
+body.is-load .frame-trace::after,
+body.is-load .frame-corner--tl,
+body.is-load .frame-corner--br {
+  animation: frameTrace var(--frame-trace-duration) ease forwards;
+}
+
+body.has-loaded .frame-trace,
+body.has-loaded .controls {
+  pointer-events: auto;
+}
+
+/* Surface fade-in */
+.frame-trace-surface {
+  --ft-color: currentColor;
+  --ft-bg: transparent;
+  --ft-bt: transparent;
+  --ft-br: transparent;
+  --ft-bb: transparent;
+  --ft-bl: transparent;
+  --ft-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+}
+
+body:not(.has-loaded) .frame-trace-surface {
+  color: transparent;
+  background-color: transparent;
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+}
+
+body.is-load .frame-trace-surface {
+  animation: frameSurfaceReveal var(--frame-surface-fade-duration) ease var(--frame-trace-reveal-delay) forwards;
+}
+
+/* Panel shell — fades only bg/borders/shadow, not text color */
+.frame-panel {
+  --ft-bg: transparent;
+  --ft-bt: transparent;
+  --ft-br: transparent;
+  --ft-bb: transparent;
+  --ft-bl: transparent;
+  --ft-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+}
+
+body:not(.has-loaded) .frame-panel {
+  background-color: transparent;
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+}
+
+body.is-load .frame-panel {
+  animation: framePanelReveal var(--frame-surface-fade-duration) ease var(--frame-trace-reveal-delay) forwards;
+}
+
+@keyframes framePanelReveal {
+  from {
+    background-color: transparent;
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  }
+  to {
+    background-color: var(--ft-bg);
+    border-top-color: var(--ft-bt);
+    border-right-color: var(--ft-br);
+    border-bottom-color: var(--ft-bb);
+    border-left-color: var(--ft-bl);
+    box-shadow: var(--ft-shadow);
+  }
+}
+
+/* Opacity fade for leaf content elements */
+.frame-fade {
+  opacity: 0;
+}
+
+body.is-load .frame-fade {
+  animation: frameContentFade var(--frame-surface-fade-duration) ease var(--frame-trace-reveal-delay) both;
+}
+
+body.has-loaded .frame-fade {
+  opacity: 1;
+}
+
+@keyframes frameContentFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes frameTrace {
+  0% {
+    opacity: 0.3;
+    transform: scale(0);
+  }
+  65% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes frameSurfaceReveal {
+  from {
+    color: transparent;
+    background-color: transparent;
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  }
+  to {
+    color: var(--ft-color);
+    background-color: var(--ft-bg);
+    border-top-color: var(--ft-bt);
+    border-right-color: var(--ft-br);
+    border-bottom-color: var(--ft-bb);
+    border-left-color: var(--ft-bl);
+    box-shadow: var(--ft-shadow);
+  }
+}
+
+@media (max-width: 400px) {
+  .row {
+    gap: 4px;
+  }
+
+  .tiles-row {
+    gap: 4px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}

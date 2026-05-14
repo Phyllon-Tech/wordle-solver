@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>body{visibility:hidden} .particle-field{visibility:visible} header{visibility:visible} .background{visibility:visible}</style>
+  <title>Phyllon Wordle Solver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/phyllon.css">
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="particle-field" id="particleField"></div>
+  <div class="container">
+    <div id="error-banner" class="error-banner hidden">
+      <span id="error-message"></span>
+      <button id="dismiss-error" class="btn-icon" aria-label="Dismiss">×</button>
+    </div>
+
+
+    <header>
+
+      <h1>Wordle Solver</h1>
+
+      <p class="subtitle">
+
+        <a href="https://phyllon.tech" target="_blank" rel="noopener noreferrer" class="phyllon-link">
+          <img src="images/phyllon_logo_192x192.webp" alt="" class="phyllon-logo"> Phyllon Tech
+        </a>
+
+        <span class="subtitle-divider">|</span>
+
+        <a href="https://github.com/Phyllon-Tech/wordle-solver" target="_blank" rel="noopener noreferrer" class="github-link">
+          <img src="images/GitHub_Invertocat_White.svg" alt="" class="github-logo"> GitHub
+        </a>
+
+      </p>
+
+    </header>
+
+
+    <div class="settings">
+      <div>
+        <label for="word-length" class="frame-fade">Word length:</label>
+        <span class="select-frame-trace frame-trace">
+          <select id="word-length" class="frame-fade">
+            <option value="4">4</option>
+            <option value="5" selected>5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+          </select>
+        </span>
+      </div>
+      <label class="board-toggle" id="board-toggle-label">
+        <input type="checkbox" id="board-toggle-checkbox">
+        <span class="board-toggle__track">
+          <span class="board-toggle__knob"></span>
+        </span>
+        <span class="board-toggle__text frame-fade">Board</span>
+      </label>
+    </div>
+
+    <div class="game-area">
+      <div id="board" class="board">
+        <!-- Dynamic rows -->
+      </div>
+
+      <div class="controls frame-panel glow-border">
+          <div class="feedback-tiles">
+            <label class="frame-fade">Guess:</label>
+            <div id="feedback-tiles-container" class="tiles-row">
+              <!-- Tiles show guess letters + clickable for feedback -->
+            </div>
+            <div id="feedback-hint" class="feedback-hint frame-fade">Click tiles to mark feedback</div>
+          </div>
+
+          <div class="candidate-info frame-fade">
+            <span id="candidate-count">—</span> candidates remaining
+          </div>
+
+          <div class="action-buttons">
+            <span class="frame-trace"><button id="submit-feedback" class="btn btn-primary frame-fade" disabled>Submit</button></span>
+            <span class="frame-trace"><button id="undo-btn" class="btn btn-undo frame-fade" disabled>Undo</button></span>
+            <span class="frame-trace"><button id="new-game" class="btn btn-secondary frame-fade">New Game</button></span>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="candidates" class="candidates frame-trace frame-panel">
+        <!-- Candidate words will appear here -->
+      </div>
+  </div>
+
+  <script src="js/dictionary.js"></script>
+  <script src="js/solver.js"></script>
+  <script>
+    const particleField = document.getElementById("particleField");
+    const count = 12;
+    const particles = Array.from({ length: count }, (_, i) => ({
+      top: Math.random() * 100,
+      left: Math.random() * 100,
+      delay: -Math.random() * 22,
+      desktopOnly: i >= 5,
+    }));
+    particles.forEach((p) => {
+      const particle = document.createElement("div");
+      particle.className = "particle" + (p.desktopOnly ? " desktop-only" : "");
+      particle.style.top = p.top + "%";
+      particle.style.left = p.left + "%";
+      particle.style.animationDelay = p.delay + "s";
+      particle.innerHTML = '<svg viewBox="0 0 20 20"><polygon points="10,0 20,20 0,20"></polygon></svg>';
+      particleField.appendChild(particle);
+    });
+  </script>
+</body>
+</html>
